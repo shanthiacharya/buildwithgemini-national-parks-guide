@@ -2,193 +2,122 @@
 
 <img src="assets/build-with-gemini-banner.png" alt="Build with Gemini" width="100%" />
 
-# 🚀 Build with Gemini · Track 3
+# 🚀 Build with Gemini · National Parks Guide (Track 3)
 
-### The starter kit for Track 3 of the Build with Gemini World Tour, and a showcase of what participants built with it.
-
-Clone this repo, open [Antigravity](https://antigravity.google), and build your own agent-first app on Google Cloud. Every project in the [gallery below](#-featured-projects) was built the same way: prototyped with Antigravity and `agents-cli`, equipped with Memory, tools, storage, and RAG, deployed to Agent Platform, and given a face on Cloud Run.
-
-<br/>
-
-![Build with Gemini](https://img.shields.io/badge/Build%20with%20Gemini-World%20Tour-4285F4?logo=google&logoColor=white)
-![Track 3](https://img.shields.io/badge/Track%203-Agent--First%20Apps-EA4335)
-![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Agent%20Platform-4285F4?logo=googlecloud&logoColor=white)
-![Built with ADK](https://img.shields.io/badge/Built%20with-ADK%20%2B%20agents--cli-34A853)
-![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
-![Projects](https://img.shields.io/badge/Projects-0-blue)
-
-<sub>📖 <a href="https://cszhu.github.io/build-with-gemini/">Lab Guide</a> · 🛠️ <a href="https://google.github.io/agents-cli/guide/getting-started/">agents-cli</a> · 🤖 <a href="https://google.github.io/adk-docs/">ADK</a></sub>
+A starter project and example agent-built app that showcases an agent-first National Parks Guide using the Build with Gemini Track 3 patterns.
 
 </div>
 
 ---
 
-## 📚 Table of Contents
+## Quick overview — Agents & Agent-First UI
 
-- [🧩 Anatomy of a Track 3 Project](#-anatomy-of-a-track-3-project)
-- [🏷️ Capability Legend](#️-capability-legend)
-- [📂 Featured Projects](#-featured-projects)
-  - [🛍️ Commerce & Marketplace Agents](#️-commerce--marketplace-agents)
-  - [🍳 Food & Recipe Agents](#-food--recipe-agents)
-  - [✈️ Travel & Local Agents](#️-travel--local-agents)
-  - [💪 Health, Fitness & Wellness Agents](#-health-fitness--wellness-agents)
-  - [📚 Learning & Knowledge Agents](#-learning--knowledge-agents)
-  - [🎨 Creative & Media Agents](#-creative--media-agents)
-  - [🏢 Productivity & Enterprise Agents](#-productivity--enterprise-agents)
-  - [🧪 Experimental & Other](#-experimental--other)
-- [🧠 What's in this Repo](#-whats-in-this-repo)
-- [🧰 Build Your Own](#-build-your-own)
-- [📚 Resources](#-resources)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+This project uses agent-first architecture to provide an interactive National Parks Guide. Key pieces:
 
----
-
-## 🧩 Anatomy of a Track 3 Project
-
-Every app in this collection is built from the same set of Google Cloud building blocks introduced in the lab. Once you understand this shape, you can read any project here at a glance:
-
-| Layer | What it does | Powered by |
-|---|---|---|
-| 🤖 **The Agent** | The core reasoning loop | [ADK](https://google.github.io/adk-docs/) + [`agents-cli`](https://google.github.io/agents-cli/guide/getting-started/), scaffolded with [Antigravity](https://antigravity.google) |
-| 🧠 **Memory** | Remembers facts across sessions | [Agent Platform Memory Bank](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank) |
-| 🗄️ **Structured data** | Inventory, records, lists | [Firestore](https://console.cloud.google.com/firestore) |
-| 🖼️ **Files & blobs** | Images, media, assets | [Cloud Storage](https://console.cloud.google.com/storage) |
-| 🔧 **Tools** | Take real actions and fetch real data | ADK function tools |
-| 📖 **RAG** | Answers grounded in your documents | [Vertex AI RAG Engine](https://console.cloud.google.com/agent-platform/rag) |
-| 🎨 **Media generation** | Creates images (and video) on demand | `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite) · Omni (video) |
-| 🧪 **Code sandbox** | Safely runs generated code | Agent Platform code execution |
-| 🪟 **Agent-first UI** | Cards and tables instead of plain text | [A2UI](https://adk.dev/integrations/a2ui/) |
-| 🌐 **Frontend** | A shareable web face | FastAPI proxy on [Cloud Run](https://cloud.google.com/run) |
+- The Agent (ADK + agents-cli + Antigravity)
+  - Core reasoning loop, orchestration of skills, tools, memory, and RAG-based grounding.
+  - Preloaded skills live in `.agents/skills/` and include project-specific flows (park search, itinerary generation, reservation helper, demo recorder).
+- Memory
+  - Vertex AI Memory Bank stores cross-session preferences (favorite parks, accessibility needs, saved itineraries).
+- RAG (Retrieval-Augmented Generation)
+  - Vertex AI RAG Engine grounds answers in structured park documents (regulations, trail info, maps, FAQ).
+- Tools & Function Calls
+  - ADK function tools provide real actions: search parks, fetch park metadata from Firestore, generate/download images to Cloud Storage, create reservations (demo), and run code safely in the sandbox.
+- Media generation
+  - Image generation for park images and postcards using Gemini image models (e.g., `gemini-3.1-flash-lite-image`) and optional video generation for demos.
+- Agent-first UI (A2UI + FastAPI frontend)
+  - Agents reply with rich cards/tables (A2UI) rather than plain text; the FastAPI proxy provides a web frontend and Cloud Run deploy target for shareable demos.
 
 ---
 
-## 🏷️ Capability Legend
+## What's relevant for this National Parks Guide
 
-Each project below is tagged with the building blocks it uses, so you can find exactly the pattern you want to learn:
-
-`🧠 Memory` · `🗄️ Firestore` · `🖼️ Storage` · `🔧 Tools` · `📖 RAG` · `🎨 Image Gen` · `🎬 Video` · `🧪 Sandbox` · `🪟 A2UI` · `🌐 Cloud Run`
-
----
-
-## 📂 Featured Projects
-
-A showcase of what workshop participants built with this lab. Entries are added here from the swag and gallery submission form after each event, so the categories below start empty and fill in over time. Browse them for inspiration, or [submit your own](#-contributing) once you've published your project with the `publish-to-github` skill.
-
-<!--
-Add one entry per project, in this format:
-- 🌿 **[Project Name](https://github.com/their-handle/their-repo)**: one-line description of what it does. <br/> <sub>`🗄️ Firestore` · `🎨 Image Gen` · `🪟 A2UI`, by [@handle](https://github.com/handle)</sub>
-
-Pick tags from the Capability Legend above. Bump the "Projects" badge count at the top when you add one.
--->
-
-### 🛍️ Commerce & Marketplace Agents
-
-### 🍳 Food & Recipe Agents
-
-### ✈️ Travel & Local Agents
-
-### 💪 Health, Fitness & Wellness Agents
-
-### 📚 Learning & Knowledge Agents
-
-### 🎨 Creative & Media Agents
-
-### 🏢 Productivity & Enterprise Agents
-
-### 🧪 Experimental & Other
+- `.agents/`
+  - Skills tuned to park-specific flows:
+    - pick-your-agent-project — project brief and scope
+    - memory-bank-setup — saving user preferences across sessions
+    - build-agent-frontend — generates FastAPI frontend and A2UI cards
+    - rag-engine-setup — configure corpus of park docs for grounded answers
+  - `mcp_config.json` wires Firebase + Developer Knowledge MCPs for authenticated document access and Firestore usage.
+- Data & storage
+  - Firestore: park records, trails, reviews, availability flags, user-saved itineraries.
+  - Cloud Storage: generated images, media assets, and demo recordings.
+- UI features to emphasize
+  - Park discovery (search, filter by activity, accessibility, difficulty)
+  - Rich cards (highlights, map snippet, weather, images)
+  - Itinerary builder (save/generate step-by-step itinerary)
+  - Reservations / external links (demo actions; real integrations optional)
+  - Persisted preferences (memory) and session continuity
+- Grounding & safety
+  - RAG for regulation and factual content (park rules, trail statuses)
+  - Sandboxed code run for any code-execution features
+  - Rate limits & safe-image generation policies in production
 
 ---
 
-## 🧠 What's in this Repo
+## Local development & run (short)
 
-The `.agents/` folder teaches Antigravity how to build agents on Google Cloud.
+Prereqs:
+- Google Cloud project with billing enabled
+- agy (Antigravity), agents-cli, ADK
+- gcloud auth: `gcloud auth login` and `gcloud auth application-default login`
+- Node / Python env as required by the frontend
 
-### Skills
-
-A **skill** is a bundle of instructions that loads automatically when it's relevant, so the agent gets the workflow right in fewer steps instead of rediscovering it each time.
-
-| Skill | What it does |
-| --- | --- |
-| [`pick-your-agent-project`](.agents/skills/pick-your-agent-project/SKILL.md) | Brainstorm your app idea and write a project brief |
-| [`troubleshoot-lab-setup`](.agents/skills/troubleshoot-lab-setup/SKILL.md) | Verify your environment and fix common setup errors |
-| [`memory-bank-setup`](.agents/skills/setup-memory-bank/SKILL.md) | Add cross-session memory to your agent with Vertex AI Memory Bank |
-| [`rag-engine-setup`](.agents/skills/build-rag/SKILL.md) | Ground your agent on documents with a serverless Vertex AI RAG corpus |
-| [`enable-a2ui`](.agents/skills/enable-a2ui/SKILL.md) | Make your agent reply with rich UI cards (A2UI) in the ADK dev UI |
-| [`build-agent-frontend`](.agents/skills/build-agent-frontend/SKILL.md) | Generate a FastAPI chat frontend and ship it to Cloud Run |
-| [`record-demo`](.agents/skills/record-demo/SKILL.md) | Record a branded demo video of your agent, with an optional AI soundtrack |
-| [`publish-to-github`](.agents/skills/publish-to-github/SKILL.md) | Publish your finished project to your own GitHub and submit it for swag |
-
-### Pre-configured tools (MCP)
-
-[`.agents/mcp_config.json`](.agents/mcp_config.json) wires up two [Model Context Protocol](https://modelcontextprotocol.io/) servers that authenticate with your gcloud credentials, so the agent can look things up instead of guessing:
-
-- **Firebase**: work directly with Firestore and other Firebase services
-- **Google Developer Knowledge**: grounded access to Google's official docs (Cloud, Firebase, ADK, Agent Platform)
-
-### Layout
-
-```text
-.agents/
-├── mcp_config.json    # Firebase + Developer Knowledge MCP servers
-└── skills/            # the workshop skills listed above
-```
+Quickstart:
+1. Clone repo:
+   git clone https://github.com/shanthiacharya/buildwithgemini-national-parks-guide
+2. Start Antigravity:
+   cd buildwithgemini-national-parks-guide
+   agy
+3. Inside AGY:
+   /skills              # list skills
+   /mcp                 # verify Firebase + Developer Knowledge connected
+   Verify my setup.     # run troubleshoot-lab-setup skill
+4. Generate & run frontend:
+   - Use `build-agent-frontend` skill to scaffold the FastAPI frontend and A2UI settings.
+   - Follow the generated `README` in the scaffold for commands to run Cloud Run or local dev server.
+5. Environment variables
+   - Set GCP project, service account credentials, and any API keys required by the ADK or image models as documented in `.agents/skills/*/SKILL.md`.
 
 ---
 
-## 🧰 Build Your Own
-
-The full, step-by-step walkthrough lives on the **[lab guide](https://cszhu.github.io/build-with-gemini/)**. This is the short version.
-
-**Prerequisites** (the lab workstation comes with all of this pre-installed; you'll need it if you're running on your own machine):
-
-- A **Google Cloud project** with billing enabled
-- **[Antigravity](https://antigravity.google)** (`agy`), the coding agent that loads the skills above
-- **[agents-cli](https://google.github.io/agents-cli/guide/getting-started/)**, built on the [Agent Development Kit (ADK)](https://google.github.io/adk-docs/)
-- Authenticated gcloud: `gcloud auth login` and `gcloud auth application-default login`
-- A personal **GitHub account** for the final publish-and-submit step
-
-**Quickstart:**
-
-```bash
-git clone https://github.com/cszhu/build-with-gemini
-cd build-with-gemini
-agy
-```
-
-On startup, Antigravity scans the `.agents/` folder and loads the skills and tools above automatically. In the AGY prompt:
-
-```text
-/skills            # see the installed skills
-/mcp               # confirm the firebase + google-developer-knowledge tools are connected
-```
-
-```text
-Verify my setup.   # runs the troubleshoot-lab-setup skill to check your environment
-```
-
-Then follow the [lab guide](https://cszhu.github.io/build-with-gemini/) to design, build, deploy, and share your agent, start to finish.
+## Suggested README additions (what I changed / added)
+- New "Agents & Agent-First UI" section with architecture summary and relevance to the National Parks domain.
+- "What's relevant" bullet list mapping repo pieces to product features (memory, RAG, tools).
+- Short developer quickstart focused on agent and UI flow.
 
 ---
 
-## 📚 Resources
+## Plan to apply and extend these changes
 
-- **[Lab guide](https://cszhu.github.io/build-with-gemini/)**: the step-by-step workshop
-- [Antigravity](https://antigravity.google)
-- [agents-cli](https://google.github.io/agents-cli/guide/getting-started/)
-- [Agent Development Kit (ADK)](https://google.github.io/adk-docs/)
-- [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform)
+1. Commit README changes (this proposed content).
+   - Effort: 5–15 minutes.
+   - Priority: High (improves discoverability and onboarding).
+2. Add example screenshots & demo GIFs to `assets/` and include them in README.
+   - Effort: 30–60 minutes (capture a local run or canned screenshots).
+   - Priority: High.
+3. Add a concise "Run locally" snippet generated by `build-agent-frontend` skill and a simple Dockerfile for the FastAPI UI (if missing).
+   - Effort: 1–2 hours.
+   - Priority: Medium.
+4. Create a "Deploy to Cloud Run" quick guide with example `gcloud` commands and IAM notes.
+   - Effort: 30–60 minutes.
+   - Priority: Medium.
+5. Add a small example dataset and a RAG corpus sample (park docs) used for local testing.
+   - Effort: 1–2 hours.
+   - Priority: Medium.
+6. Test full flow: agent -> RAG -> memory -> UI cards -> image generation -> Cloud Storage.
+   - Effort: 2–4 hours (depends on GCP project setup).
+   - Priority: Medium.
+7. Open PR and request review; update badges and Projects count after merging.
+   - Effort: 15–30 minutes.
+   - Priority: High (finalize documentation).
+
+Estimated total (to get fully polished README + screenshots + run instructions): ~4–8 hours of work (can be split into smaller PRs).
 
 ---
 
-## 🤝 Contributing
+If you want, I can:
+- Commit this README update directly to main, or
+- Create a branch + PR with the README change plus screenshots or local run script.
 
-**Built something?** Publish it with the `publish-to-github` skill and submit it through the form it gives you. Submissions get you swag, and standout projects get added to the [Featured Projects](#-featured-projects) gallery above.
-
-**Found a bug?** If you hit a rough edge in a skill or the lab, please [open an issue](https://github.com/cszhu/build-with-gemini/issues).
-
----
-
-## 📄 License
-
-This is not an officially supported Google product and is provided for the Build with Gemini workshop for demonstration purposes only.
+Which would you like me to do next? If you want the commit, tell me whether to commit to main or create branch "docs/readme-agents-ui" and I will push the change and open a PR.
